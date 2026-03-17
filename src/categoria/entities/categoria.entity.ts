@@ -13,8 +13,8 @@ export class Categoria {
   grupo: string;
 
   @IsNotEmpty()
-  @MaxLength(255)
-  @Column({ length: 255, nullable: false })
+  @MaxLength(500)
+  @Column({ length: 500, nullable: false })
   descricao: string;
 
   @OneToMany(() => Produto, (produto) => produto.categoria)
