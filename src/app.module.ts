@@ -1,11 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Produto } from './produto/entities/produto.entity';
-import { Categoria } from './categoria/entities/categoria.entity';
-import { ProdutoController } from './produto/controllers/produto.controller';
-import { CategoriaController } from './categoria/controllers/categoria.controller';
-import { ProdutoService } from './produto/service/produto.service';
-import { CategoriaService } from './categoria/services/categoria.service';
+import { CategoriaModule } from './categoria/categoria.module';
+import { ProdutoModule } from './produto/produto.module';
+import { UsuarioModule } from './usuario/usuario.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -14,14 +12,15 @@ import { CategoriaService } from './categoria/services/categoria.service';
       host: 'localhost',
       port: 3306,
       username: 'root',
-      password: 'root',      
-      database: 'db_farmacia', 
-      entities: [Produto, Categoria], 
-      synchronize: true, 
+      password: 'root',     
+      database: 'db_farmacia',
+      entities: [__dirname + '/**/*.entity{.ts,.js}'],
+      synchronize: true,
     }),
-    TypeOrmModule.forFeature([Produto, Categoria]), 
+    CategoriaModule,
+    ProdutoModule,
+    UsuarioModule,
+    AuthModule,
   ],
-  controllers: [ProdutoController, CategoriaController], 
-  providers: [ProdutoService, CategoriaService],
 })
 export class AppModule {}
